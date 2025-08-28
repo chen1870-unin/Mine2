@@ -1,0 +1,210 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Untukmu — Sebuah Halaman Kecil</title>
+  <meta name="description" content="Sebuah halaman personal romantis: surat, musik, foto, dan kejutan kecil." />
+  <style>
+    /* Reset sederhana */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(120deg,#fff7fb 0%, #ffeef6 50%, #fffaf0 100%);
+      color:#2b2836;
+      display:flex;align-items:center;justify-content:center;padding:20px;
+    }.card{
+  width:100%;max-width:920px;background:rgba(255,255,255,0.9);border-radius:18px;box-shadow:0 10px 30px rgba(40,20,40,0.12);overflow:hidden;position:relative;
+}
+
+header{
+  padding:28px 32px;background:linear-gradient(90deg,#ffd6e8,#fff1f4);display:flex;gap:18px;align-items:center;
+}
+.avatar{width:86px;height:86px;border-radius:14px;background:linear-gradient(135deg,#ffb3d2,#ff8fb3);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px}
+.title{flex:1}
+.title h1{font-size:20px;margin-bottom:6px}
+.title p{font-size:13px;color:#5a5160}
+
+main{display:grid;grid-template-columns:1fr 360px;gap:20px;padding:28px}
+@media(max-width:880px){main{grid-template-columns:1fr;padding:18px} .side{order:2}}
+
+.story{background:linear-gradient(180deg,#fff,#fffaf7);padding:20px;border-radius:12px;line-height:1.65}
+.story h2{margin-bottom:10px}
+.poem{margin-top:12px;padding:14px;border-radius:10px;background:rgba(255,236,245,0.7);font-style:italic}
+
+.controls{display:flex;gap:10px;margin-top:14px}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:600}
+.btn-pink{background:#ff6fa3;color:white}
+.btn-soft{background:transparent;border:1px solid #ffd3e8;color:#58293b}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.photo{height:220px;border-radius:12px;background-size:cover;background-position:center}
+.note{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffefc)}
+
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;width:14px;height:14px;background:#ff9bc9;transform:rotate(45deg);opacity:0.9;border-radius:3px}
+.heart:before,.heart:after{content:"";position:absolute;background:#ff9bc9;border-radius:50%}
+.heart:before{width:14px;height:14px;top:-7px;left:0}
+.heart:after{width:14px;height:14px;left:-7px;top:0}
+
+footer{padding:18px 28px;background:linear-gradient(90deg,#fff1f4,#fff9f0);display:flex;justify-content:space-between;align-items:center}
+.share{display:flex;gap:8px;align-items:center}
+.copied{font-size:13px;color:#2b8a6f;display:none}
+
+/* small animation */
+@keyframes floatUp{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-420px) scale(1.6);opacity:0}}
+
+  </style>
+</head>
+<body>
+  <div class="card" id="page">
+    <div class="hearts" id="hearts"></div><header>
+  <div class="avatar" id="avatar">YK</div>
+  <div class="title">
+    <h1 id="main-title">Untukmu — Sebuah Halaman Kecil</h1>
+    <p id="subtitle">Buka pelan-pelan. Ini cuma buat kamu.</p>
+  </div>
+  <div>
+    <button class="btn btn-pink" id="openBtn">Buka Kejutan</button>
+  </div>
+</header>
+
+<main>
+  <section class="story">
+    <h2>Surat Singkat</h2>
+    <div id="suratText">Hai, aku nulis ini karena kadang kata-kata langsung nggak cukup. Kamu punya tempat istimewa di kepala dan juga playlist hatiku. Kalau kamu lagi bosen, buka halaman ini lagi.</div>
+
+    <div class="poem" id="puisi">Di antara lampu kota dan rintik kecil, aku simpan namamu dalam setiap lagu yang lalu. — Y</div>
+
+    <div class="controls">
+      <button class="btn btn-pink" id="playMusic">Mainkan Lagu</button>
+      <button class="btn btn-soft" id="togglePoem">Sembunyikan Puisi</button>
+      <button class="btn btn-soft" id="editMode">Edit Konten</button>
+    </div>
+
+    <div style="margin-top:14px;font-size:13px;color:#5a5160">Tip: ganti teks di <code>data-content</code> atau langsung edit HTML sebelum di-upload.</div>
+  </section>
+
+  <aside class="side">
+    <div class="photo" id="photo" style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1080&auto=format&fit=crop&crop=faces')"></div>
+
+    <div class="note">
+      <strong>Kenangan</strong>
+      <p style="margin-top:8px;font-size:14px;color:#5a5160">20 Mei 2025 — Kopi sore, hujan, dan kamu bercerita tentang mimpi kecilmu. Aku catet semua.</p>
+    </div>
+
+    <div class="note">
+      <strong>Link Khusus</strong>
+      <p style="margin-top:8px;font-size:14px;color:#5a5160">Buat link share yang manis: <code>bit.ly/untukkamu</code></p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div style="font-size:14px;color:#6b5666">Dibuat dengan ❤️ oleh Kamu</div>
+  <div class="share">
+    <button class="btn btn-soft" id="copyUrl">Salin Link</button>
+    <div class="copied" id="copiedText">Tersalin!</div>
+  </div>
+</footer>
+
+  </div><audio id="bgMusic" src="" preload="none"></audio>
+
+  <script>
+    // --- simple interactive behavior ---
+    const heartsContainer = document.getElementById('hearts');
+    const openBtn = document.getElementById('openBtn');
+    const playMusicBtn = document.getElementById('playMusic');
+    const togglePoemBtn = document.getElementById('togglePoem');
+    const editModeBtn = document.getElementById('editMode');
+    const photo = document.getElementById('photo');
+    const avatar = document.getElementById('avatar');
+    const copiedText = document.getElementById('copiedText');
+    const copyUrl = document.getElementById('copyUrl');
+    const bgMusic = document.getElementById('bgMusic');
+
+    // heart particles generator
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className='heart';
+      const size = Math.random()*18 + 8;
+      h.style.width = size+'px';
+      h.style.height = size+'px';
+      h.style.left = Math.random()*100 + '%';
+      h.style.bottom = '-40px';
+      h.style.background = 'linear-gradient(135deg,#ff9bc9,#ff6fa3)';
+      h.style.opacity = (Math.random()*0.6)+0.4;
+      heartsContainer.appendChild(h);
+      const duration = Math.random()*4 + 5;
+      h.style.transition = `transform ${duration}s linear, opacity ${duration}s linear`;
+      requestAnimationFrame(()=>{
+        h.style.transform = `translateY(-420px) translateX(${(Math.random()*80)-40}px) rotate(${(Math.random()*360)}deg) scale(${1.2+Math.random()})`;
+        h.style.opacity = '0';
+      });
+      setTimeout(()=>h.remove(), (duration+0.2)*1000);
+    }
+    setInterval(spawnHeart, 700);
+
+    // open surprise: reveal a longer message
+    openBtn.addEventListener('click', ()=>{
+      document.getElementById('suratText').textContent = 'Kejutan: Aku lagi kangen. Kalau kamu baca ini, balas "aku juga". :)';
+      openBtn.textContent = 'Dibuka';
+    });
+
+    // music: default is empty, user should replace src attribute in HTML or set from prompt
+    playMusicBtn.addEventListener('click', ()=>{
+      if(!bgMusic.src){
+        const url = prompt('Tempel link lagu (mp3 atau link streaming yang public):\nContoh: https://example.com/mylove.mp3');
+        if(url){
+          bgMusic.src = url;
+        } else return;
+      }
+      if(bgMusic.paused) { bgMusic.play().catch(()=>alert('Autoplay diblokir. Tekan tombol play pada pemutar jika perlu.')); playMusicBtn.textContent='Pause Lagu'}
+      else { bgMusic.pause(); playMusicBtn.textContent='Mainkan Lagu'}
+    });
+
+    // toggle poem
+    togglePoemBtn.addEventListener('click', ()=>{
+      const p = document.getElementById('puisi');
+      if(p.style.display==='none'){p.style.display='block'; togglePoemBtn.textContent='Sembunyikan Puisi'}
+      else{p.style.display='none'; togglePoemBtn.textContent='Tampilkan Puisi'}
+    });
+
+    // edit content quick modal (in-page prompt)
+    editModeBtn.addEventListener('click', ()=>{
+      const newTitle = prompt('Judul halaman:', document.getElementById('main-title').textContent);
+      if(newTitle!==null) document.getElementById('main-title').textContent=newTitle;
+      const newSub = prompt('Subjudul:', document.getElementById('subtitle').textContent);
+      if(newSub!==null) document.getElementById('subtitle').textContent=newSub;
+      const newSurat = prompt('Isi surat:', document.getElementById('suratText').textContent);
+      if(newSurat!==null) document.getElementById('suratText').textContent=newSurat;
+      const newPoem = prompt('Puisi singkat:', document.getElementById('puisi').textContent);
+      if(newPoem!==null) document.getElementById('puisi').textContent=newPoem;
+      const newPhoto = prompt('URL foto (background):', photo.style.backgroundImage.replace(/url||\"|\'/g,''));
+      if(newPhoto!==null) photo.style.backgroundImage = `url('${newPhoto}')`;
+      const initials = prompt('Inisial avatar (2 huruf):', avatar.textContent);
+      if(initials!==null) avatar.textContent = initials.substring(0,2).toUpperCase();
+    });
+
+    // copy link (copies current page URL)
+    copyUrl.addEventListener('click', ()=>{
+      navigator.clipboard.writeText(window.location.href).then(()=>{
+        copiedText.style.display='block';
+        setTimeout(()=>copiedText.style.display='none',1400);
+      }).catch(()=>{
+        alert('Gagal menyalin. Salin manual dari address bar.');
+      });
+    });
+
+    // small progressive enhancement: set page title from query param ?name=Nama
+    (function setFromQuery(){
+      const params = new URLSearchParams(location.search);
+      if(params.has('to')){
+        const to = params.get('to');
+        document.getElementById('main-title').textContent = `Untuk ${to}`;
+      }
+    })();
+  </script></body>
+</html>
